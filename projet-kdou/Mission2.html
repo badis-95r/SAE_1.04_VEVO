@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 2 - Rapport KDou</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="nav">
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+        <ul class="menu" id="menu">
+            <li><a href="index.html" class="lien">Accueil</a></li>
+            <li><a href="mission1.html" class="lien">Mission 1</a></li>
+            <li><a href="mission2.html" class="lien actif">Mission 2</a></li>
+            <li><a href="mission3.html" class="lien">Mission 3</a></li>
+            <li><a href="conclusion.html" class="lien">Conclusion</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="contenu">
+    <div class="wrapper">
+        <section class="mission">
+
+            <h1 class="titre-mission">Mission 2 : Exploitation Low-Code (Access)</h1>
+
+            <div class="bloc-contexte carte">
+                <h2>Contexte de la Mission</h2>
+                <p>
+                    Dans cette mission, nous avons commencé à exploiter la base de données KDou au format Access.
+                    L'objectif était de créer des requêtes SQL ou QBE afin d'obtenir des indicateurs utiles
+                    pour comprendre les clients, les fournisseurs et les produits. Nous avons analysé les tables,
+                    vérifié les relations et répondu aux requêtes proposées, puis choisi deux indicateurs
+                    pertinents à présenter dans ce rapport.
+                </p>
+            </div>
+
+            <div class="choix-indicateurs carte">
+                <h2>Indicateurs pertinents</h2>
+                <p>
+                    Nous avons choisi de présenter deux indicateurs très intéressants à commencer par la requête G.
+                    Nous avons choisi cette requête car l'indicateur nous a permis d'utiliser le LEFT JOIN et
+                    d'utiliser les crochets ([ ]) à cause du nom du champ qui contient un caractères spécial
+                    et un espace, ce qui rend la requête très intéressante.
+                </p>
+                <p>
+                    Nous avons ensuite choisi de présenter la requête M qui met en pratique l'utilisation
+                    de deux INNER JOIN ce qui rend la requête très intéressante.
+                </p>
+            </div>
+
+            <article class="requete carte">
+                <h3 class="titre-requete">REQUETE G : Clients sans commande</h3>
+
+                <div class="grille-requete">
+                    <div class="bloc-enonce">
+                        <h4>Énoncé et interprétation</h4>
+                        <p>
+                            Cet indicateur vise à identifier quels clients existent dans la base mais n'ont
+                            encore passé aucune commande. Cela permet à l'entreprise KDou de cibler ces
+                            clients pour des campagnes marketing, des relances ou des offres promotionnelles.
+                        </p>
+                    </div>
+
+                    <div class="bloc-resultat">
+                        <h4>Résultat obtenu</h4>
+                        <img src="assets/images/requeteG.png" alt="Capture d'écran du résultat de la requête G - Clients sans commande" class="capture">
+                    </div>
+
+                    <div class="bloc-code">
+                        <h4>Code SQL</h4>
+                        <pre class="code"><code>SELECT c.CodeCli, c.Societe, c.MailCli
+FROM Clientele AS c LEFT JOIN Commande AS cmd
+    ON c.CodeCli = cmd.CodeCli
+WHERE cmd.[N° commande] IS NULL
+ORDER BY c.Societe;</code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <article class="requete carte">
+                <h3 class="titre-requete">REQUETE M : Fournisseurs (Viandes / Poissons)</h3>
+
+                <div class="grille-requete">
+                    <div class="bloc-enonce">
+                        <h4>Énoncé et interprétation</h4>
+                        <p>
+                            Identifier quels fournisseurs proposent des produits appartenant aux catégories
+                            viandes ou poissons. Cet indicateur fait partie de l'analyse de la chaîne
+                            d'approvisionnement et contribue à mieux comprendre la structure du catalogue de KDou.
+                        </p>
+                    </div>
+
+                    <div class="bloc-resultat">
+                        <h4>Résultat obtenu</h4>
+                        <img src="assets/images/requeteM.png" alt="Capture d'écran du résultat de la requête M - Fournisseurs Viandes/Poissons" class="capture">
+                    </div>
+
+                    <div class="bloc-code">
+                        <h4>Code SQL</h4>
+                        <pre class="code"><code>SELECT f.Societe, f.Contact, c.NomCateg, p.NomProd
+FROM Fournisseur AS f
+INNER JOIN (Produit AS P INNER JOIN Categorie AS c
+    ON p.CodeCateg = c.CodeCateg)
+    ON f.NoFour = p.NoFour
+WHERE c.CodeCateg = 6
+OR c.CodeCateg = 8;</code></pre>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="infos-footer">
+        <p>Projet SAE 1.04 - BUT Informatique - IUT de Paris - Rives de Seine</p>
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('ouvert');
+    }
+
+    document.querySelectorAll('.lien').forEach(lien => {
+        lien.addEventListener('click', () => {
+            document.getElementById('menu').classList.remove('ouvert');
+        });
+    });
+</script>
+
+</body>
+</html>

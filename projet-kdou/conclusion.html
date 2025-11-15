@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conclusion - Rapport KDou</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="nav">
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+        <ul class="menu" id="menu">
+            <li><a href="index.html" class="lien">Accueil</a></li>
+            <li><a href="mission1.html" class="lien">Mission 1</a></li>
+            <li><a href="mission2.html" class="lien">Mission 2</a></li>
+            <li><a href="mission3.html" class="lien">Mission 3</a></li>
+            <li><a href="conclusion.html" class="lien actif">Conclusion</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="contenu">
+    <div class="wrapper">
+        <section class="conclusion">
+
+            <h1 class="titre-mission">Conclusions</h1>
+
+            <div class="bilan-projet carte">
+                <h2>Conclusions du Projet SAE</h2>
+
+                <div class="section-conclusion">
+                    <h3>1. Conclusion pour l'entreprise KDou : Bilan de l'analyse</h3>
+                    <p>L'étude des données à travers les trois missions permet de dégager trois axes stratégiques pour KDou :</p>
+                    <ul class="axes-strategiques">
+                        <li class="axe">
+                            <strong>Rentabilité et Clientèle :</strong>
+                            Grâce au calcul du Chiffre d'Affaires réel, nous avons identifié que la performance de l'entreprise
+                            repose sur une poignée de "Gros Clients". Il est impératif de sécuriser ces comptes clés.
+                        </li>
+                        <li class="axe">
+                            <strong>Stratégie Éco-responsable et Offre :</strong>
+                            L'analyse des provenances a mis en évidence la dépendance à des importations lointaines.
+                            Pour réussir sa transition, KDou doit privilégier le sourcing européen et revoir son catalogue.
+                        </li>
+                        <li class="axe">
+                            <strong>Fiabilité des données :</strong>
+                            Des incohérences critiques ont été relevées (doublons, dates illogiques). Un nettoyage complet
+                            de la base de données est nécessaire avant de lancer de nouvelles campagnes.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="section-conclusion">
+                    <h3>2. Conclusion sur les outils (Excel vs Access SQL)</h3>
+                    <p>Ce projet a clairement montré les limites du tableur face à un Système de Gestion de Base de Données (SGBD).</p>
+                    <ul class="comparaison-outils">
+                        <li class="outil">
+                            <strong>Excel :</strong>
+                            Utile pour une visualisation rapide, Excel s'est montré limité pour l'analyse croisée et n'offre
+                            pas de sécurité contre les erreurs de saisie.
+                        </li>
+                        <li class="outil">
+                            <strong>Access & SQL :</strong>
+                            Le passage à Access a été décisif pour structurer l'information. Le langage SQL a permis de
+                            réaliser des calculs complexes et d'obtenir des indicateurs fiables d'aide à la décision.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="separateur">
+
+            <div class="apropos-site carte">
+                <h2>À Propos de ce Site Web</h2>
+                <p>
+                    Ce site web a été entièrement réalisé "à la main", en utilisant
+                    <strong>uniquement les langages HTML5 et CSS3</strong>,
+                    conformément aux consignes du projet R1.02. L'objectif était de transformer
+                    notre rapport SAE S1.04 en une présentation web dynamique et structurée.
+                </p>
+
+                <div class="architecture">
+                    <h3>Architecture et Organisation</h3>
+                    <p>
+                        Nous avons adopté une architecture de fichiers simple et réfléchie pour garantir
+                        la maintenabilité et la clarté de notre projet :
+                    </p>
+                    <ul class="structure-fichiers">
+                        <li><strong>Fichiers HTML</strong> (<code>index.html</code>, <code>mission1.html</code>, etc.) : Placés à la racine du projet.</li>
+                        <li>
+                            <strong>Dossier <code>/assets</code></strong> : Ce dossier centralise toutes nos ressources.
+                            <ul class="sous-dossiers">
+                                <li><code>/assets/css/style.css</code> : Contient notre feuille de style unique pour une charte graphique cohérente.</li>
+                                <li><code>/assets/images/</code> : Contient toutes les captures d'écran de nos résultats.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="note-archi">
+                        Cette séparation entre la structure (HTML), le style (CSS) et le contenu (images)
+                        est une pratique fondamentale du développement web.
+                    </p>
+                </div>
+
+                <div class="contraintes">
+                    <h3>Construction et Respect des Consignes Techniques</h3>
+                    <p>Pour la construction des pages, nous avons respecté l'ensemble des contraintes techniques :</p>
+                    <ol class="liste-contraintes">
+                        <li>
+                            <strong>HTML5 Sémantique :</strong> Nous avons utilisé les balises appropriées
+                            (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>,
+                            <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>) pour structurer nos pages.
+                        </li>
+                        <li>
+                            <strong>CSS et Mise en Page :</strong> Nous avons utilisé <strong>Flexbox</strong> pour
+                            l'alignement (ex: la barre de navigation) et positionné la navigation en <code>position: fixed</code>.
+                        </li>
+                        <li>
+                            <strong>Responsive Design :</strong> Grâce à la balise <code>&lt;meta name="viewport"&gt;</code>
+                            et aux <strong>media-queries</strong>, le site s'adapte aux différentes tailles d'écran.
+                        </li>
+                        <li>
+                            <strong>Éléments de Contenu :</strong> Nous avons intégré les différents éléments demandés :
+                            listes, images (<code>&lt;img&gt;</code>), et blocs de code (<code>&lt;pre&gt;&lt;code&gt;</code>).
+                        </li>
+                    </ol>
+                    <p class="note-tests">Enfin, ce site a été testé sur deux navigateurs différents, dont Firefox, pour s'assurer de sa compatibilité.</p>
+                </div>
+            </div>
+
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="infos-footer">
+        <p>Projet SAE 1.04 - BUT Informatique - IUT de Paris - Rives de Seine</p>
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('ouvert');
+    }
+
+    document.querySelectorAll('.lien').forEach(lien => {
+        lien.addEventListener('click', () => {
+            document.getElementById('menu').classList.remove('ouvert');
+        });
+    });
+</script>
+
+</body>
+</html>

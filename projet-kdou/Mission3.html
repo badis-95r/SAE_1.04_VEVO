@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 3 - Rapport KDou</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="nav">
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+        <ul class="menu" id="menu">
+            <li><a href="index.html" class="lien">Accueil</a></li>
+            <li><a href="mission1.html" class="lien">Mission 1</a></li>
+            <li><a href="mission2.html" class="lien">Mission 2</a></li>
+            <li><a href="mission3.html" class="lien actif">Mission 3</a></li>
+            <li><a href="conclusion.html" class="lien">Conclusion</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="contenu">
+    <div class="wrapper">
+        <section class="mission">
+
+            <h1 class="titre-mission">Mission 3 : Analyse des Données et Indicateurs Personnels</h1>
+
+            <div class="bloc-contexte carte">
+                <h2>Contexte de la mission</h2>
+                <p>
+                    Cette mission utilise une nouvelle version de la base de données qui inclut des logiques
+                    plus complexes, comme les partenariats entre clients, une table "Pays" dédiée et un calcul de marge.
+                    Contrairement aux missions précédentes, l'accent est mis exclusivement sur le langage SQL
+                    pour créer des indicateurs calculés (comme des chiffres d'affaires ou des comptages).
+                    Chaque membre du groupe doit proposer sa propre requête.
+                </p>
+            </div>
+
+            <div class="tableau-synthese carte">
+                <h2>Synthèse des Indicateurs Personnels</h2>
+                <table class="tab-indicateurs">
+                    <thead>
+                    <tr>
+                        <th>Indicateur</th>
+                        <th>Membre de l'équipe</th>
+                        <th>Objectif</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Indicateur 1</td>
+                        <td>Rayan MOHAMED</td>
+                        <td>Identification des produits par mode de transport</td>
+                    </tr>
+                    <tr>
+                        <td>Indicateur 2</td>
+                        <td>Badis RAHLI</td>
+                        <td>Top 10 produits (CA faible vs Investissement)</td>
+                    </tr>
+                    <tr>
+                        <td>Indicateur 3</td>
+                        <td>Yassine BOUKIND</td>
+                        <td>Top 10 des meilleurs clients (CA)</td>
+                    </tr>
+                    <tr>
+                        <td>Indicateur 4</td>
+                        <td>Jules BIENVENU</td>
+                        <td>Top 5 des produits les plus rentables (Marge)</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="titre-section">Détail des Indicateurs</h2>
+
+            <article class="indicateur carte">
+                <h3 class="titre-indicateur">Indicateur 1 : Identification des produits par mode de transport</h3>
+                <div class="infos-auteur">
+                    <span class="badge-auteur">Proposé par : Rayan MOHAMED (101)</span>
+                </div>
+
+                <div class="bloc-detaille">
+                    <h4>1. Énoncé de l'indicateur</h4>
+                    <p>Afficher la liste de tous les produits, leur nom, leur fournisseur et leur moyen de transport principal, en triant les résultats par type de transport.</p>
+
+                    <h4>2. Construction et Objectif</h4>
+                    <p>
+                        <strong>Construction :</strong> Cet indicateur suppose une modification de la base de données (ajout d'une colonne <code>Transport</code>).
+                        La requête SQL joint ensuite la table Produit à Fournisseur et trie par ce nouveau champ.
+                    </p>
+                    <p>
+                        <strong>Objectif :</strong> Aider Kdou à réduire ses émissions de CO2 en identifiant les produits
+                        utilisant des transports polluants pour chercher des alternatives.
+                    </p>
+
+                    <h4>3. Code SQL</h4>
+                    <pre class="code"><code>SELECT
+    SELECT
+    P.NoFour,
+    P.RefProd,
+    P.NomProd,
+    P.Transport
+FROM
+    Produit AS P
+    INNER JOIN Fournisseur AS F ON P.NoFour = F.NoFour
+WHERE
+    P.Transport = "Avion"
+    OR P.Transport = "Bateau"
+    OR P.Transport = "Camion"
+ORDER BY
+    4;</code></pre>
+
+                    <h4>4. Résultat de la requête</h4>
+                    <div class="bloc-image">
+                        <img src="assets/images/requeteRayan.png" alt="Résultat de la requête sur les modes de transport" class="capture">
+                    </div>
+                </div>
+            </article>
+
+            <article class="indicateur carte">
+                <h3 class="titre-indicateur">Indicateur 2 : Top 10 Produits (CA faible vs Investissement)</h3>
+                <div class="infos-auteur">
+                    <span class="badge-auteur">Proposé par : Badis RAHLI (101)</span>
+                </div>
+
+                <div class="bloc-detaille">
+                    <h4>1. Énoncé de l'indicateur</h4>
+                    <p>"Identifier les 10 produits générant le chiffre d'affaires le plus faible, tout en mettant en regard la valeur financière du stock restant. L'objectif est de repérer les produits peu performants qui immobilisent inutilement de la trésorerie."</p>
+
+                    <h4>2. Construction</h4>
+                    <ol class="etapes">
+                        <li><strong>Choix des tables :</strong> Jointure de <code>DetailCommande</code>, <code>Produit</code>, et <code>Categorie</code>.</li>
+                        <li>
+                            <strong>Calculs :</strong> Création de deux colonnes : le CA généré (ventes nettes) et l'investissement total
+                            (coût d'achat * (stock vendu + stock restant)).
+                        </li>
+                        <li><strong>Regroupement (GROUP BY) :</strong> Requis à cause de la fonction <code>SUM()</code>, groupé par produit.</li>
+                        <li><strong>Tri et sélection :</strong> Tri par CA généré (<code>ASC</code>) et sélection du <code>TOP 10</code>.</li>
+                    </ol>
+
+                    <h4>3. Code SQL</h4>
+                    <pre class="code"><code>SELECT TOP 10 P.NomProd,
+    FORMAT(SUM((P.CoutAchat * Cat.CoefMarge * DC.Quantité)
+        * (1 - DC.[Remise (%)])), "Currency") AS CA_Genere,
+    FORMAT((SUM(DC.Quantité) + P.UnitStock) * P.CoutAchat,
+        "Currency") AS Investissement_Total_Achat
+FROM (DetailCommande AS DC INNER JOIN Produit AS P
+    ON DC.[Réf produit] = P.RefProd)
+    INNER JOIN Categorie AS Cat
+        ON P.CodeCateg = Cat.CodeCateg
+GROUP BY P.NomProd, P.CoutAchat, P.UnitStock
+ORDER BY SUM((P.CoutAchat * Cat.CoefMarge * DC.Quantité)
+    * (1 - DC.[Remise (%)])), P.NomProd ASC;</code></pre>
+
+                    <h4>4. Résultat de la requête</h4>
+                    <div class="bloc-image">
+                        <img src="assets/images/requeteBadis.png" alt="Résultat de la requête Top 10 produits faible CA" class="capture">
+                    </div>
+                </div>
+            </article>
+
+            <article class="indicateur carte">
+                <h3 class="titre-indicateur">Indicateur 3 : Top 10 Meilleurs Clients (CA)</h3>
+                <div class="infos-auteur">
+                    <span class="badge-auteur">Proposé par : Yassine BOUKIND (101)</span>
+                </div>
+
+                <div class="bloc-detaille">
+                    <h4>1. Énoncé de l'indicateur</h4>
+                    <p>"Identifier les 10 meilleurs clients de KDou en termes de chiffre d'affaires généré. Le montant doit prendre en compte le volume commandé, le coût d'achat des produits et les remises accordées. Le résultat sera affiché en Euros."</p>
+
+                    <h4>2. Construction</h4>
+                    <p>KDou souhaite lancer une campagne de fidélisation pour ses clients les plus importants. Pour cela :</p>
+                    <ul class="etapes">
+                        <li><strong>Jointures en cascade :</strong> On relie 4 tables (Clientele ➜ Commande ➜ DetailCommande ➜ Produit).</li>
+                        <li><strong>Calcul du CA net :</strong> <code>SUM(Quantité * CoutAchat * (1 - Remise / 100))</code>.</li>
+                        <li><strong>Formatage :</strong> <code>FORMAT(..., "Currency")</code> pour l'affichage en Euros.</li>
+                        <li><strong>Regroupement :</strong> <code>GROUP BY</code> par client unique.</li>
+                        <li><strong>Tri :</strong> <code>ORDER BY ... DESC</code> pour afficher les plus gros acheteurs en premier.</li>
+                    </ul>
+
+                    <h4>3. Code SQL</h4>
+                    <pre class="code"><code>SELECT TOP 10
+    Cl.CodeCli,
+    Cl.Societe,
+    FORMAT(SUM(DC.Quantité * P.CoutAchat
+        * (1 - DC.[Remise (%)] / 100)), "Currency") AS MontantDepense
+FROM
+    ((Clientele AS Cl
+    INNER JOIN Commande AS Co
+        ON Cl.CodeCli = Co.CodeCli)
+    INNER JOIN DetailCommande AS DC
+        ON Co.[N° commande] = DC.[N° commande])
+    INNER JOIN Produit AS P
+        ON DC.[Réf produit] = P.RefProd
+GROUP BY Cl.CodeCli, Cl.Societe
+ORDER BY SUM(DC.Quantité * P.CoutAchat
+    * (1 - DC.[Remise (%)] / 100)) DESC;</code></pre>
+
+                    <h4>4. Résultat de la requête</h4>
+                    <div class="bloc-image">
+                        <img src="assets/images/requeteYassine.png" alt="Résultat de la requête Top 10 clients" class="capture">
+                    </div>
+                </div>
+            </article>
+
+            <article class="indicateur carte">
+                <h3 class="titre-indicateur">Indicateur 4 : Top 5 des produits les plus rentables</h3>
+                <div class="infos-auteur">
+                    <span class="badge-auteur">Proposé par : Jules BIENVENU (101)</span>
+                </div>
+
+                <div class="bloc-detaille">
+                    <h4>1. Énoncé de l'indicateur</h4>
+                    <p>"Identifier les 5 produits dont la marge unitaire est la plus élevée. Cela permet à KDou de mettre en avant ou de prioriser les produits les plus rentables."</p>
+
+                    <h4>2. Construction</h4>
+                    <ul class="etapes">
+                        <li><strong>Jointure :</strong> On relie <code>Produit</code> avec <code>Categorie</code> pour récupérer le coefficient de marge.</li>
+                        <li><strong>Calcul de la marge unitaire :</strong> <code>(CoutAchat * (CoefMarge - 1))</code>.</li>
+                        <li><strong>Arrondi :</strong> <code>ROUND(..., 2)</code> pour limiter le nombre de décimales.</li>
+                        <li><strong>Tri :</strong> <code>ORDER BY MargeUnitaire DESC</code>.</li>
+                        <li><strong>Limitation :</strong> <code>TOP 5</code> pour ne récupérer que les 5 meilleurs.</li>
+                    </ul>
+
+                    <h4>3. Code SQL</h4>
+                    <pre class="code"><code>SELECT TOP 5
+    P.RefProd,
+    P.NomProd,
+    P.CoutAchat,
+    Cat.NomCateg,
+    ROUND(P.CoutAchat * (Cat.CoefMarge - 1), 2) AS MargeUnitaire
+FROM Produit AS P
+INNER JOIN Categorie AS Cat
+    ON P.CodeCateg = Cat.CodeCateg
+ORDER BY (P.CoutAchat * (Cat.CoefMarge - 1)) DESC;</code></pre>
+
+                    <h4>4. Résultat de la requête</h4>
+                    <div class="bloc-image">
+                        <img src="assets/images/requeteJules.png" alt="Résultat de la requête Top 5 produits rentables" class="capture">
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="infos-footer">
+        <p>Projet SAE 1.04 - BUT Informatique - IUT de Paris - Rives de Seine</p>
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('ouvert');
+    }
+
+    document.querySelectorAll('.lien').forEach(lien => {
+        lien.addEventListener('click', () => {
+            document.getElementById('menu').classList.remove('ouvert');
+        });
+    });
+</script>
+
+</body>
+</html>

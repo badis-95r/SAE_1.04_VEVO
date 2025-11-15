@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 1 - Rapport KDou</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="nav">
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+        <ul class="menu" id="menu">
+            <li><a href="index.html" class="lien">Accueil</a></li>
+            <li><a href="mission1.html" class="lien actif">Mission 1</a></li>
+            <li><a href="mission2.html" class="lien">Mission 2</a></li>
+            <li><a href="mission3.html" class="lien">Mission 3</a></li>
+            <li><a href="conclusion.html" class="lien">Conclusion</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="contenu">
+    <div class="wrapper">
+        <section class="mission">
+
+            <h1 class="titre-mission">Mission 1 : Analyse Initiale de la Base de Données</h1>
+
+            <div class="bloc-contexte carte">
+                <h2>Contexte de la Mission</h2>
+                <p>
+                    KDou est une entreprise commerciale qui propose à ses clients des produits alimentaires
+                    d'épicerie fine ou typiques achetés à des fournisseurs situés dans le monde entier.
+                    Tous les clients de l'entreprise se situent actuellement en France. L'entreprise
+                    considère générer un assez bon chiffre d'affaires et se pose des questions sur sa
+                    rentabilité, elle réfléchit à mieux se positionner par rapport à ses concurrents.
+                    Par ailleurs, KDou aimerait renforcer son image d'entreprise éco-responsable tout
+                    en améliorant sa rentabilité en vendant par exemple des produits plus respectueux
+                    de l'environnement, pour lesquels les consommateurs seraient prêts à payer un prix
+                    plus élevé, ou par d'autres moyens leviers.
+                </p>
+            </div>
+
+            <div class="bilan carte">
+                <h2>Bilan de l'étude des données</h2>
+                <p>Notre bilan s'articule autour de quatre points clés :</p>
+
+                <ol class="liste-bilan">
+                    <li class="point-bilan">
+                        <h3>1. Structure et Liens entre les Tables</h3>
+                        <p>
+                            L'objectif initial était de comprendre le contenu et les liens entre les six
+                            tables de la base de données de KDou: Clients, Fournisseurs, Produits, Catégories,
+                            Commandes, et Détail Commande. Nous avons identifié les clés primaires, qui
+                            identifient de manière unique chaque enregistrement, et les clés étrangères,
+                            qui établissent les liens entre les tables et garantissent l'intégrité référentielle.
+                        </p>
+                    </li>
+                    <li class="point-bilan">
+                        <h3>2. Utilité des Colonnes</h3>
+                        <p>
+                            Les colonnes de chaque table ont une utilité spécifique pour la gestion et
+                            l'analyse de l'activité de KDou.
+                        </p>
+                        <ul class="sous-liste">
+                            <li><strong>Clients et Fournisseurs:</strong> Les colonnes servent à identifier et contacter les partenaires.</li>
+                            <li><strong>Produits et Catégories:</strong> Essentielles pour la gestion de l'inventaire et le calcul des marges.</li>
+                            <li><strong>Commandes:</strong> Assurent le suivi des ventes (dates, montants).</li>
+                            <li><strong>Détail Commande:</strong> Cruciales pour calculer le chiffre d'affaires et analyser la rentabilité par transaction.</li>
+                        </ul>
+                    </li>
+                    <li class="point-bilan">
+                        <h3>3. Exploration des Données</h3>
+                        <p>
+                            L'exploration a permis d'obtenir des informations quantitatives et qualitatives
+                            sur les clients, les fournisseurs et les produits.
+                        </p>
+
+                        <h4 class="sous-titre-bilan">La partie client français :</h4>
+                        <ul class="sous-liste">
+                            <li>Clients parisiens: 5 clients.</li>
+                            <li>Clients Bisontins: 2 clients.</li>
+                            <li>Clients sans commande: 4 clients.</li>
+                            <li>Dernière commande de "Verre à soi": 17/12/2021</li>
+                        </ul>
+
+                        <h4 class="sous-titre-bilan">La partie fournisseurs et Produits :</h4>
+                        <ul class="sous-liste">
+                            <li>Fournisseurs en Europe: 19 fournisseurs.</li>
+                            <li>Pays hors UE: 8 pays</li>
+                            <li>Offre de produits des Pays-Bas: Zaanse koeken, Chocolade.</li>
+                        </ul>
+                    </li>
+                    <li class="point-bilan">
+                        <h3>4. Problèmes de Qualité et Cohérence des Données</h3>
+                        <p>
+                            L'analyse a révélé des anomalies, notamment suite aux réclamations des clients.
+                        </p>
+                        <ul class="sous-liste">
+                            <li>
+                                <strong>Problème de cohérence de date:</strong> Pour certaines commandes,
+                                la date de livraison prévue est antérieure à la "Date commande".
+                            </li>
+                            <li>
+                                <strong>Problème de doublon d'adresse e-mail:</strong> Deux clients
+                                (Marc Randon et Marie Lefevre) partagent la même adresse e-mail,
+                                créant des problèmes de communication.
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="ameliorations carte">
+                <h2>Axe d'amélioration</h2>
+                <p>
+                    Plusieurs pistes d'amélioration peuvent être identifiées pour renforcer la
+                    qualité et l'exploitabilité des données. Par exemple:
+                </p>
+                <ul class="liste-amelio">
+                    <li>
+                        <strong>Gestion des doublons:</strong> Améliorer l'interface utilisateur en
+                        signalant les doublons par une surbrillance rouge.
+                    </li>
+                    <li>
+                        <strong>Organisation des produits par fournisseur:</strong> Répertorier les
+                        produits de chaque fournisseur de manière groupée.
+                    </li>
+                    <li>
+                        <strong>Suivi des commandes par client:</strong> Créer un tableau qui trie
+                        et affiche automatiquement toutes les commandes d'un client.
+                    </li>
+                    <li>
+                        <strong>Tri des fournisseurs:</strong> Trier les fournisseurs par pays pour
+                        connaître facilement leur répartition géographique.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="conclusion-mission carte">
+                <h2>Conclusion de la Mission</h2>
+                <p>
+                    L'étude des données de KDou a permis de structurer l'information et d'obtenir
+                    des indicateurs clés. Cependant, l'analyse révèle des problèmes critiques de
+                    qualité (dates incohérentes, doublons). Pour soutenir sa stratégie, KDou doit
+                    corriger ces incohérences (via des contraintes d'intégrité) et optimiser
+                    l'organisation des données pour une exploitation plus fiable et efficace.
+                </p>
+            </div>
+
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="infos-footer">
+        <p>Projet SAE 1.04 - BUT Informatique - IUT de Paris - Rives de Seine</p>
+    </div>
+</footer>
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('ouvert');
+    }
+
+    document.querySelectorAll('.lien').forEach(lien => {
+        lien.addEventListener('click', () => {
+            document.getElementById('menu').classList.remove('ouvert');
+        });
+    });
+</script>
+
+</body>
+</html>

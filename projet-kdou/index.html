@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport SAE KDou - Groupe 101</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="nav">
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+        <ul class="menu" id="menu">
+            <li><a href="index.html" class="lien actif">Accueil</a></li>
+            <li><a href="mission1.html" class="lien">Mission 1</a></li>
+            <li><a href="mission2.html" class="lien">Mission 2</a></li>
+            <li><a href="mission3.html" class="lien">Mission 3</a></li>
+            <li><a href="conclusion.html" class="lien">Conclusion</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="contenu">
+    <div class="wrapper">
+        <section class="hero">
+            <div class="titre-bloc">
+                <h1>Projet SAÉ 1-04 : Analyse et Exploitation de la Base de Données "Kdou"</h1>
+                <h2 class="sous-titre">Rapport du Groupe 101</h2>
+            </div>
+
+            <div class="equipe carte">
+                <h3>Membres du groupe :</h3>
+                <ul class="liste-membres">
+                    <li>Rayan MOHAMED (101)</li>
+                    <li>Yassine BOUKIND (101)</li>
+                    <li>Jules BIENVENU (101)</li>
+                    <li>Badis RAHLI (101)</li>
+                </ul>
+                <p class="infos-univ">BUT Informatique - Première Année - Université Paris Cité</p>
+            </div>
+
+            <div class="intro carte">
+                <h2>Introduction</h2>
+                <p>
+                    Dans le cadre de notre première année de BUT Informatique à l'Université Paris Cité,
+                    notre groupe (101) a eu pour mission d'analyser et d'exploiter la base de données
+                    de l'entreprise "Kdou". Cette entreprise, spécialisée dans la commercialisation de
+                    produits d'épicerie fine, fait face à un enjeu stratégique : optimiser sa
+                    rentabilité tout en développant son image d'entreprise éco-responsable.
+                </p>
+                <p>
+                    Ce compte rendu présente l'intégralité de notre démarche, articulée autour de
+                    plusieurs missions clés. Notre objectif était de transformer les données brutes
+                    de Kdou en informations exploitables et en indicateurs de performance pertinents.
+                </p>
+                <p>
+                    Pour ce faire, ce rapport est structuré pour suivre le fil de notre progression :
+                </p>
+                <ul class="objectifs">
+                    <li>
+                        <strong>L'Analyse des Données :</strong> Chaque mission nous a permis de plonger
+                        plus profondément dans la structure des données de Kdou, en utilisant des outils
+                        d'interrogation pour révéler des tendances, identifier des problèmes et
+                        comprendre les dynamiques commerciales de l'entreprise.
+                    </li>
+                    <li>
+                        <strong>La Réflexion sur notre Travail :</strong> Au-delà de l'aspect technique,
+                        nous avons mené une réflexion critique sur nos méthodes, les défis rencontrés
+                        et les solutions que nous avons mises en œuvre.
+                    </li>
+                    <li>
+                        <strong>Les Pistes d'Amélioration :</strong> Enfin, chaque étape de notre
+                        analyse débouche sur des recommandations concrètes et des pistes d'amélioration
+                        destinées à aider Kdou à atteindre ses objectifs de rentabilité et de
+                        développement durable.
+                    </li>
+                </ul>
+                <p>
+                    Ce document retrace notre parcours, de la découverte de la base de données à la
+                    proposition de solutions stratégiques, reflétant les compétences que nous avons
+                    acquises en gestion et analyse de données.
+                </p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="infos-footer">
+        <p>Projet SAE 1.04 - BUT Informatique - IUT de Paris - Rives de Seine</p>
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('ouvert');
+    }
+
+    // Fermer le menu quand on clique sur un lien
+    document.querySelectorAll('.lien').forEach(lien => {
+        lien.addEventListener('click', () => {
+            document.getElementById('menu').classList.remove('ouvert');
+        });
+    });
+</script>
+
+</body>
+</html>
